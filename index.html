@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AetherScale — Sovereign Intent Intelligence for MadTech</title>
+  <meta name="description" content="The world's first Intent-as-a-Service platform. Sovereign advertising intelligence without data brokers. AI-powered audience signals that you own." />
+  <meta property="og:title" content="AetherScale — Intent-as-a-Service" />
+  <meta property="og:description" content="Sovereign MadTech intelligence. No data brokers. No black boxes. Your audience data, your rules." />
+  <meta property="og:image" content="https://www.akashalabs.cloud/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #05080C;
+      --bg2: #080B12;
+      --bg3: #0C1020;
+      --border: rgba(255,255,255,0.06);
+      --border2: rgba(124,58,237,0.2);
+      --text: #E8EDF5;
+      --muted: #5A6478;
+      --purple: #7c3aed;
+      --purple2: #6d28d9;
+      --purple-light: #a78bfa;
+      --green: #10B981;
+      --cyan: #00D4FF;
+      --mono: 'DM Mono', monospace;
+      --sans: 'Syne', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Grid background */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(124,58,237,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(124,58,237,0.025) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Glow orbs */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(130px);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .orb-1 { width: 700px; height: 700px; background: rgba(124,58,237,0.07); top: -250px; left: -150px; }
+    .orb-2 { width: 500px; height: 500px; background: rgba(167,139,250,0.04); bottom: 0; right: -100px; }
+    .orb-3 { width: 400px; height: 400px; background: rgba(0,212,255,0.03); top: 40%; left: 60%; }
+
+    /* Nav */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      border-bottom: 1px solid var(--border);
+      background: rgba(5,8,12,0.85);
+      backdrop-filter: blur(16px);
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 40px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      width: 28px; height: 28px;
+      background: rgba(124,58,237,0.12);
+      border: 1px solid rgba(124,58,237,0.35);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-star {
+      width: 12px; height: 12px;
+      background: var(--purple);
+      clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+    }
+
+    .logo-text {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.3px;
+    }
+
+    .logo-text span { color: var(--purple-light); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 20px;
+      border-radius: 8px;
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-ghost { color: var(--muted); background: transparent; }
+    .btn-ghost:hover { color: var(--text); }
+
+    .btn-primary {
+      background: var(--purple);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--purple2); transform: translateY(-1px); box-shadow: 0 8px 24px rgba(124,58,237,0.3); }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border2);
+      color: var(--purple-light);
+    }
+    .btn-outline:hover { background: rgba(124,58,237,0.08); }
+
+    section { position: relative; z-index: 1; }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      padding: 160px 0 100px;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(124,58,237,0.07);
+      border: 1px solid rgba(124,58,237,0.2);
+      border-radius: 100px;
+      padding: 6px 16px;
+      margin-bottom: 40px;
+      font-size: 13px;
+      color: var(--purple-light);
+      font-family: var(--mono);
+    }
+
+    .badge-dot {
+      width: 6px; height: 6px;
+      background: var(--purple-light);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.8); }
+    }
+
+    .hero h1 {
+      font-size: clamp(44px, 7vw, 84px);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -2px;
+      margin-bottom: 28px;
+      color: var(--text);
+    }
+
+    .hero h1 .accent {
+      background: linear-gradient(135deg, #7c3aed, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-size: 19px;
+      color: var(--muted);
+      max-width: 580px;
+      margin: 0 auto 48px;
+      line-height: 1.65;
+      font-weight: 400;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 64px;
+    }
+
+    .btn-lg { padding: 14px 32px; font-size: 15px; border-radius: 10px; }
+
+    /* Signal visualizer */
+    .signal-demo {
+      max-width: 740px;
+      margin: 0 auto;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .window-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(255,255,255,0.015);
+    }
+
+    .window-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .window-dot:nth-child(1) { background: #FF5F57; }
+    .window-dot:nth-child(2) { background: #FEBC2E; }
+    .window-dot:nth-child(3) { background: #28C840; }
+    .window-title { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-left: 8px; }
+
+    .signal-body {
+      padding: 28px;
+      font-family: var(--mono);
+      font-size: 13px;
+      line-height: 1.9;
+    }
+
+    .s-comment { color: #2e3a50; }
+    .s-key { color: var(--purple-light); }
+    .s-val { color: #10B981; }
+    .s-num { color: #f59e0b; }
+    .s-tag { color: var(--muted); }
+    .s-purple { color: var(--purple-light); }
+    .s-decision {
+      display: inline-block;
+      background: rgba(124,58,237,0.12);
+      border: 1px solid rgba(124,58,237,0.25);
+      border-radius: 6px;
+      padding: 10px 16px;
+      color: var(--purple-light);
+      margin-top: 4px;
+    }
+
+    /* ── STATS ── */
+    .stats {
+      padding: 60px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--border);
+    }
+
+    .stat {
+      background: var(--bg);
+      padding: 40px;
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 38px;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--purple), var(--purple-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -1px;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: var(--muted);
+      font-family: var(--mono);
+    }
+
+    /* ── FEATURES ── */
+    .features { padding: 120px 0; }
+
+    .section-label {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--purple-light);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: clamp(30px, 4vw, 48px);
+      font-weight: 800;
+      letter-spacing: -1px;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+
+    .section-sub {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 520px;
+      line-height: 1.65;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-top: 64px;
+    }
+
+    .feature {
+      background: var(--bg);
+      padding: 40px;
+      transition: background 0.2s;
+    }
+
+    .feature:hover { background: var(--bg2); }
+
+    .feature-icon {
+      width: 42px; height: 42px;
+      background: rgba(124,58,237,0.08);
+      border: 1px solid rgba(124,58,237,0.18);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      font-size: 19px;
+    }
+
+    .feature h3 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      letter-spacing: -0.3px;
+    }
+
+    .feature p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .feature-tag {
+      display: inline-block;
+      margin-top: 16px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--purple-light);
+      background: rgba(124,58,237,0.06);
+      border: 1px solid rgba(124,58,237,0.15);
+      border-radius: 4px;
+      padding: 3px 8px;
+    }
+
+    /* ── HOW IT WORKS ── */
+    .howitworks {
+      padding: 120px 0;
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 48px;
+      margin-top: 64px;
+    }
+
+    .step-num {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--purple-light);
+      margin-bottom: 16px;
+    }
+
+    .step h3 { font-size: 20px; font-weight: 700; margin-bottom: 12px; letter-spacing: -0.3px; }
+    .step p { font-size: 14px; color: var(--muted); line-height: 1.7; }
+
+    .step-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 20px;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--purple-light);
+    }
+
+    /* ── COMPARISON ── */
+    .comparison { padding: 120px 0; }
+
+    .comparison-table {
+      margin-top: 64px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .comparison-table table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    .comparison-table th {
+      padding: 20px 24px;
+      text-align: left;
+      font-weight: 600;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg2);
+    }
+
+    .comparison-table th:first-child { color: var(--muted); }
+    .comparison-table th.highlight { color: var(--purple-light); }
+
+    .comparison-table td {
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .comparison-table td:first-child { color: var(--text); font-weight: 500; }
+    .comparison-table tr:last-child td { border-bottom: none; }
+
+    .check { color: var(--green); font-size: 16px; }
+    .cross { color: #2e3a50; font-size: 16px; }
+    .highlight-col { color: var(--purple-light) !important; font-weight: 600; }
+
+    /* ── ACCESS TIERS ── */
+    .access { padding: 120px 0; background: var(--bg2); border-top: 1px solid var(--border); }
+
+    .access-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 64px;
+    }
+
+    .tier {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 40px;
+      position: relative;
+    }
+
+    .tier.featured {
+      border-color: var(--border2);
+      background: linear-gradient(135deg, rgba(124,58,237,0.04), var(--bg));
+    }
+
+    .tier-badge {
+      position: absolute;
+      top: -12px; left: 50%;
+      transform: translateX(-50%);
+      background: var(--purple);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 14px;
+      border-radius: 100px;
+      white-space: nowrap;
+      font-family: var(--mono);
+    }
+
+    .tier-name { font-family: var(--mono); font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+
+    .tier-price {
+      font-size: 44px;
+      font-weight: 800;
+      letter-spacing: -2px;
+      margin-bottom: 4px;
+    }
+
+    .tier-price span { font-size: 17px; font-weight: 400; color: var(--muted); letter-spacing: 0; }
+
+    .tier-desc {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 32px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tier-features { list-style: none; margin-bottom: 32px; }
+
+    .tier-features li {
+      font-size: 14px;
+      color: var(--muted);
+      padding: 6px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tier-features li::before { content: '✓'; color: var(--green); font-weight: 700; flex-shrink: 0; }
+
+    /* ── CTA ── */
+    .cta-section { padding: 120px 0; text-align: center; }
+
+    .cta-box {
+      background: var(--bg2);
+      border: 1px solid var(--border2);
+      border-radius: 24px;
+      padding: 80px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-box::before {
+      content: '';
+      position: absolute;
+      top: -120px; left: 50%;
+      transform: translateX(-50%);
+      width: 500px; height: 500px;
+      background: rgba(124,58,237,0.05);
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+    }
+
+    .cta-box h2 {
+      font-size: clamp(30px, 4vw, 52px);
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      margin-bottom: 16px;
+    }
+
+    .cta-box p { font-size: 18px; color: var(--muted); margin-bottom: 40px; }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 48px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-links { display: flex; gap: 32px; list-style: none; }
+    .footer-links a { font-size: 13px; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--text); }
+    .footer-copy { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+
+    /* ── ECOSYSTEM SECTION ── */
+    .ecosystem-section { padding: 120px 0; }
+
+    .eco-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 48px;
+    }
+
+    .eco-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .eco-card:hover { border-color: rgba(124,58,237,0.3); background: var(--bg3); }
+
+    .eco-card-featured {
+      grid-column: 1 / -1;
+      border-color: rgba(124,58,237,0.25);
+      background: linear-gradient(135deg, rgba(124,58,237,0.05) 0%, var(--bg2) 60%);
+    }
+
+    .eco-tag {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--purple-light);
+      background: rgba(124,58,237,0.1);
+      border: 1px solid rgba(124,58,237,0.2);
+      border-radius: 4px;
+      padding: 2px 8px;
+      margin-bottom: 16px;
+      letter-spacing: 0.08em;
+    }
+
+    .eco-icon { font-size: 28px; margin-bottom: 12px; display: block; }
+
+    .eco-card h3 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .eco-card p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.65;
+      margin-bottom: 20px;
+    }
+
+    .eco-code {
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.8;
+      background: rgba(0,0,0,0.3);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+    }
+
+    .eco-link {
+      font-size: 13px;
+      color: var(--purple-light);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+    .eco-link:hover { color: var(--text); }
+
+    @media (max-width: 768px) {
+      .eco-grid { grid-template-columns: 1fr; }
+      .eco-card-featured { grid-column: auto; }
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate { animation: fadeUp 0.6s ease forwards; opacity: 0; }
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.2s; }
+    .delay-3 { animation-delay: 0.3s; }
+    .delay-4 { animation-delay: 0.4s; }
+    .delay-5 { animation-delay: 0.55s; }
+
+    /* ── SIGNAL FLOW DIAGRAM ── */
+    .signal-flow {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-top: 64px;
+    }
+
+    .flow-node {
+      background: var(--bg);
+      padding: 32px 28px;
+      text-align: center;
+      position: relative;
+      transition: background 0.2s;
+    }
+    .flow-node:hover { background: var(--bg2); }
+
+    .flow-node::after {
+      content: '→';
+      position: absolute;
+      right: -10px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: rgba(124,58,237,0.35);
+      font-size: 18px;
+      z-index: 2;
+    }
+    .flow-node:last-child::after { display: none; }
+
+    .flow-icon { font-size: 28px; margin-bottom: 12px; display: block; }
+    .flow-title { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+    .flow-desc { font-size: 12px; color: var(--muted); line-height: 1.5; }
+    .flow-tag {
+      display: inline-block;
+      margin-top: 12px;
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--purple-light);
+      background: rgba(124,58,237,0.07);
+      border: 1px solid rgba(124,58,237,0.15);
+      border-radius: 4px;
+      padding: 2px 7px;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .features-grid { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: 1fr; gap: 32px; }
+      .access-grid { grid-template-columns: 1fr; }
+      .signal-flow { grid-template-columns: repeat(2, 1fr); }
+      .container { padding: 0 20px; }
+      .flow-node::after { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+
+<!-- Nav -->
+<nav>
+  <div class="nav-inner">
+    <a href="/" class="logo">
+      <div class="logo-icon"><div class="logo-star"></div></div>
+      <span class="logo-text">Aether<span>Scale</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#how-it-works">How it works</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#ecosystem">Ecosystem</a></li>
+      <li><a href="#access">Access</a></li>
+      <li><a href="https://www.akashalabs.cloud">Akasha Labs</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="https://www.akashalabs.cloud/contact" class="btn btn-ghost">Contact</a>
+      <a href="https://www.akashalabs.cloud/contact" class="btn btn-primary">Request Access</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-badge animate">
+      <div class="badge-dot"></div>
+      Now in Early Access — MadTech Intent AAAS
+    </div>
+
+    <h1 class="animate delay-1">
+      Know your audience.<br><span class="accent">Own your data.</span>
+    </h1>
+
+    <p class="hero-sub animate delay-2">
+      AetherScale is the world's first Intent-as-a-Service platform.
+      Real-time audience intelligence, zero data brokers, full sovereignty —
+      advertising that works without surveillance.
+    </p>
+
+    <div class="hero-actions animate delay-3">
+      <a href="https://www.akashalabs.cloud/contact" class="btn btn-primary btn-lg">Request Early Access</a>
+      <a href="https://www.akashalabs.cloud/aetherscale" class="btn btn-outline btn-lg">Learn more →</a>
+    </div>
+
+    <!-- Live signal demo window -->
+    <div class="signal-demo animate delay-4">
+      <div class="window-bar">
+        <div class="window-dot"></div>
+        <div class="window-dot"></div>
+        <div class="window-dot"></div>
+        <span class="window-title">intent-signal.json — AetherScale Kernel</span>
+      </div>
+      <div class="signal-body">
+        <span class="s-comment"># Incoming intent signal — no PII collected</span>
+        <br>
+        <span class="s-tag">{</span><br>
+        &nbsp;&nbsp;<span class="s-key">"intent_score"</span><span class="s-tag">:</span> <span class="s-num">94</span><span class="s-tag">,</span><br>
+        &nbsp;&nbsp;<span class="s-key">"budget_affinity"</span><span class="s-tag">:</span> <span class="s-num">82</span><span class="s-tag">,</span><br>
+        &nbsp;&nbsp;<span class="s-key">"category"</span><span class="s-tag">:</span> <span class="s-val">"consumer_electronics"</span><span class="s-tag">,</span><br>
+        &nbsp;&nbsp;<span class="s-key">"is_bot"</span><span class="s-tag">:</span> <span class="s-val">false</span><span class="s-tag">,</span><br>
+        &nbsp;&nbsp;<span class="s-key">"frequency"</span><span class="s-tag">:</span> <span class="s-num">1</span><span class="s-tag">,</span><br>
+        &nbsp;&nbsp;<span class="s-key">"tenant_id"</span><span class="s-tag">:</span> <span class="s-val">"acme-corp"</span><br>
+        <span class="s-tag">}</span>
+        <br><br>
+        <span class="s-comment"># Kernel decision — &lt; 8ms</span><br>
+        <span class="s-decision">✓ &nbsp;<strong>BID</strong> &nbsp;— High-value user · Serve premium creative · CPM: $4.20</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Stats -->
+<section class="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat">
+        <span class="stat-value">&lt; 8ms</span>
+        <span class="stat-label">intent decision latency</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value">Zero</span>
+        <span class="stat-label">PII collected or stored</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value">94%</span>
+        <span class="stat-label">bot detection accuracy</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value">∞</span>
+        <span class="stat-label">tenants, one deployment</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Signal Flow -->
+<section class="howitworks" id="how-it-works">
+  <div class="container">
+    <div class="section-label">How it works</div>
+    <h2 class="section-title">Intent, not identity.</h2>
+    <p class="section-sub">AetherScale scores real-time audience signals without ever touching personal data. Your brand gets precision. Your users keep their privacy.</p>
+
+    <div class="signal-flow">
+      <div class="flow-node">
+        <span class="flow-icon">📡</span>
+        <div class="flow-title">Signal Ingestion</div>
+        <div class="flow-desc">Behavioral signals arrive via API — page events, engagement depth, session context.</div>
+        <span class="flow-tag">POST /v1/signal</span>
+      </div>
+      <div class="flow-node">
+        <span class="flow-icon">🧠</span>
+        <div class="flow-title">Intent Scoring</div>
+        <div class="flow-desc">The Kernel scores each signal in real time: purchase intent, budget affinity, fatigue risk.</div>
+        <span class="flow-tag">ML inference &lt; 8ms</span>
+      </div>
+      <div class="flow-node">
+        <span class="flow-icon">🛡️</span>
+        <div class="flow-title">Bot Filtering</div>
+        <div class="flow-desc">Invalid traffic detected and blocked before it reaches your bid logic. No wasted spend.</div>
+        <span class="flow-tag">94% accuracy</span>
+      </div>
+      <div class="flow-node">
+        <span class="flow-icon">⚡</span>
+        <div class="flow-title">Decision Output</div>
+        <div class="flow-desc">BID / NO-BID + optimal CPM returned instantly. No black box. Full explainability.</div>
+        <span class="flow-tag">Sovereign JSON</span>
+      </div>
+    </div>
+
+    <!-- Steps -->
+    <div class="steps" style="margin-top: 72px;">
+      <div class="step">
+        <div class="step-num">01 —</div>
+        <h3>Get your tenant key</h3>
+        <p>Request early access. We provision your isolated AetherScale tenant — your data never touches another tenant's namespace.</p>
+        <div class="step-pill">
+          <span style="color:var(--muted)">X-Tenant-ID:</span>
+          <span>your-brand-id</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">02 —</div>
+        <h3>Stream intent signals</h3>
+        <p>Send audience signals from your web or app properties via a single API call. No SDK to install, no tag manager needed.</p>
+        <div class="step-pill">
+          <span style="color:var(--muted)">POST</span>
+          <span>/v1/bid</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">03 —</div>
+        <h3>Act on sovereign intelligence</h3>
+        <p>Receive real-time BID/NO-BID decisions with scoring breakdowns. Feed into any DSP or your own ad infrastructure.</p>
+        <div class="step-pill">
+          <span style="color:#10B981">✓</span>
+          <span>Decision + CPM in &lt; 8ms</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features -->
+<section class="features" id="features">
+  <div class="container">
+    <div class="section-label">Features</div>
+    <h2 class="section-title">The MadTech stack, rebuilt.</h2>
+    <p class="section-sub">No black boxes. No data brokers. Every capability is yours to own, deploy, and audit.</p>
+
+    <div class="features-grid">
+      <div class="feature">
+        <div class="feature-icon">🎯</div>
+        <h3>Intent scoring</h3>
+        <p>Score audience intent in real time — purchase likelihood, budget sensitivity, and category affinity from behavioral signals alone.</p>
+        <span class="feature-tag">intent_score: 0–100</span>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🚫</div>
+        <h3>Zero PII architecture</h3>
+        <p>No names, no emails, no cookies. AetherScale operates entirely on behavioral signals. GDPR and CCPA compliant by design.</p>
+        <span class="feature-tag">zero-knowledge signals</span>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🤖</div>
+        <h3>Bot & IVT detection</h3>
+        <p>Real-time invalid traffic filtering with 94% accuracy. Frequency capping, behavioral anomaly detection, and bot scoring baked in.</p>
+        <span class="feature-tag">is_bot · frequency</span>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🏗️</div>
+        <h3>Multi-tenant isolation</h3>
+        <p>Each brand gets a fully isolated tenant namespace. Data never crosses tenant boundaries — your competitor can't see your signals.</p>
+        <span class="feature-tag">X-Tenant-ID header</span>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">⚡</div>
+        <h3>Sub-10ms decisions</h3>
+        <p>The AetherScale Kernel delivers BID/NO-BID decisions in under 8ms — fast enough for any real-time bidding environment.</p>
+        <span class="feature-tag">&lt; 8ms P99 latency</span>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">📊</div>
+        <h3>Explainable AI</h3>
+        <p>Every decision comes with a full scoring breakdown. No black boxes — understand exactly why the Kernel said BID or NO-BID.</p>
+        <span class="feature-tag">decision + rationale</span>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🔌</div>
+        <h3>DSP-agnostic</h3>
+        <p>Plug AetherScale into any DSP, ad server, or custom bidding layer. Standard JSON output works with every stack.</p>
+        <span class="feature-tag">REST API · webhooks</span>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">📈</div>
+        <h3>Budget affinity scoring</h3>
+        <p>Know how price-sensitive your audience is before you bid. Optimize CPM in real time based on willingness-to-pay signals.</p>
+        <span class="feature-tag">budget_affinity: 0–100</span>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🌍</div>
+        <h3>Sovereign deployment</h3>
+        <p>Deploy AetherScale on your own infrastructure. No data leaves your VPC. Full data residency control for regulated industries.</p>
+        <span class="feature-tag">self-hosted option</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Comparison -->
+<section class="comparison">
+  <div class="container">
+    <div class="section-label">Why AetherScale</div>
+    <h2 class="section-title">Intelligence without surveillance.</h2>
+    <p class="section-sub">Traditional ad tech is built on surveillance. AetherScale delivers better results without the privacy debt.</p>
+
+    <div class="comparison-table">
+      <table>
+        <thead>
+          <tr>
+            <th>Capability</th>
+            <th class="highlight">AetherScale</th>
+            <th>Traditional DMP</th>
+            <th>Walled Gardens</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Real-time intent scoring</td>
+            <td class="highlight-col">✓ &lt; 8ms</td>
+            <td><span class="cross">✗</span></td>
+            <td><span class="cross">✗</span></td>
+          </tr>
+          <tr>
+            <td>Zero PII architecture</td>
+            <td class="highlight-col">✓ By design</td>
+            <td><span class="cross">✗</span></td>
+            <td><span class="cross">✗</span></td>
+          </tr>
+          <tr>
+            <td>Explainable decisions</td>
+            <td class="highlight-col">✓ Full breakdown</td>
+            <td><span class="cross">✗ Black box</span></td>
+            <td><span class="cross">✗ Black box</span></td>
+          </tr>
+          <tr>
+            <td>Multi-tenant isolation</td>
+            <td class="highlight-col">✓ Namespace per tenant</td>
+            <td><span class="cross">✗ Shared pools</span></td>
+            <td><span class="cross">✗</span></td>
+          </tr>
+          <tr>
+            <td>Self-hosted option</td>
+            <td class="highlight-col">✓ Full sovereignty</td>
+            <td><span class="cross">✗</span></td>
+            <td><span class="cross">✗</span></td>
+          </tr>
+          <tr>
+            <td>Data broker dependency</td>
+            <td class="highlight-col">✓ None</td>
+            <td><span class="cross">✗ Required</span></td>
+            <td><span class="cross">✗ Required</span></td>
+          </tr>
+          <tr>
+            <td>Bot & IVT filtering</td>
+            <td class="highlight-col">✓ Built in</td>
+            <td>Partial</td>
+            <td>Partial</td>
+          </tr>
+          <tr>
+            <td>GDPR / CCPA compliant</td>
+            <td class="highlight-col">✓ By architecture</td>
+            <td>Costly compliance layer</td>
+            <td>Costly compliance layer</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- Access Tiers -->
+<section class="access" id="access">
+  <div class="container">
+    <div class="section-label">Early Access</div>
+    <h2 class="section-title">Join the sovereign ad stack.</h2>
+    <p class="section-sub">AetherScale is in limited early access. We're onboarding brands, agencies, and ad tech teams who want to operate without data brokers.</p>
+
+    <div class="access-grid">
+      <div class="tier">
+        <div class="tier-name">STARTER</div>
+        <div class="tier-price">Free<span> during alpha</span></div>
+        <p class="tier-desc">For indie developers and small teams exploring intent-based advertising.</p>
+        <ul class="tier-features">
+          <li>1 tenant namespace</li>
+          <li>Up to 10,000 signals/month</li>
+          <li>Intent + bot scoring</li>
+          <li>REST API access</li>
+          <li>Full decision explainability</li>
+          <li>Community Discord</li>
+        </ul>
+        <a href="https://www.akashalabs.cloud/contact" class="btn btn-outline" style="width:100%;justify-content:center;">Request Access</a>
+      </div>
+
+      <div class="tier featured">
+        <div class="tier-badge">Most requested</div>
+        <div class="tier-name">PRO</div>
+        <div class="tier-price">$49<span>/month</span></div>
+        <p class="tier-desc">For brands and agencies running real campaigns and needing production-grade performance.</p>
+        <ul class="tier-features">
+          <li>5 tenant namespaces</li>
+          <li>Up to 1M signals/month</li>
+          <li>Budget affinity scoring</li>
+          <li>Custom intent categories</li>
+          <li>Webhook outputs</li>
+          <li>Frequency capping</li>
+          <li>Email + Slack support</li>
+        </ul>
+        <a href="https://www.akashalabs.cloud/contact" class="btn btn-primary" style="width:100%;justify-content:center;">Request Early Access →</a>
+      </div>
+
+      <div class="tier">
+        <div class="tier-name">ENTERPRISE</div>
+        <div class="tier-price">Custom</div>
+        <p class="tier-desc">For ad tech companies, media groups, and regulated industries needing sovereign deployment.</p>
+        <ul class="tier-features">
+          <li>Unlimited tenants</li>
+          <li>Unlimited signals</li>
+          <li>Self-hosted / VPC deployment</li>
+          <li>Data residency guarantees</li>
+          <li>Custom ML models</li>
+          <li>SLA + dedicated support</li>
+          <li>White-label option</li>
+        </ul>
+        <a href="mailto:hello@akashalabs.cloud" class="btn btn-outline" style="width:100%;justify-content:center;">Contact us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AetherDB Ecosystem -->
+<section class="ecosystem-section" id="ecosystem">
+  <div class="container">
+    <div class="section-label">Ecosystem</div>
+    <h2 class="section-title">Powers the Akasha AI stack.</h2>
+    <p class="section-sub">AetherScale's intent engine is now embedded inside AetherDB — bringing sovereign intelligence directly into your database infrastructure.</p>
+
+    <div class="eco-grid">
+      <div class="eco-card eco-card-featured">
+        <div class="eco-tag">NEW IN AETHERDB</div>
+        <div class="eco-icon">⚡</div>
+        <h3>Intent-Based Scaling</h3>
+        <p>Describe your workload in plain English. AetherDB's AI — powered by AetherScale intent signals — recommends and applies the optimal infrastructure configuration in seconds. No manual tuning.</p>
+        <div class="eco-code">
+          POST /scaling/recommend<br>
+          <span style="color:var(--muted)">"We're launching Product Hunt tomorrow,<br>&nbsp;expecting 5K concurrent users..."</span><br>
+          <span style="color:#10B981">→ read_replicas: 2, pool: 200, cache: 300s</span>
+        </div>
+        <a href="https://docs.aetherdb.cloud/docs/platform/scaling" class="eco-link">Read the docs →</a>
+      </div>
+
+      <div class="eco-card">
+        <div class="eco-icon">🛡️</div>
+        <h3>Sovereign by design</h3>
+        <p>AetherScale and AetherDB share the same zero-trust, zero-PII architecture. Intent signals never contain personal data. Compliance is built in, not bolted on.</p>
+        <a href="https://docs.aetherdb.cloud/docs/platform/compliance" class="eco-link">Compliance Autopilot →</a>
+      </div>
+
+      <div class="eco-card">
+        <div class="eco-icon">🧠</div>
+        <h3>Aether Citadel</h3>
+        <p>The sovereign intent engine that connects both products. Citadel generates ZK-signed intent tokens from AetherDB context — enabling secure, auditable intent flows without exposing raw data.</p>
+        <a href="https://www.akashalabs.cloud/aetherscale" class="eco-link">Learn about Citadel →</a>
+      </div>
+
+      <div class="eco-card">
+        <div class="eco-icon">🔁</div>
+        <h3>10 new AetherDB features</h3>
+        <p>Schema Branching · Time Travel · Compliance Autopilot · AI Co-Pilot · Intent-Based Scaling · Semantic Types · Live Schema Docs · Multi-Cloud Replication · Collaborative Workspaces · Offline-First Sync</p>
+        <a href="https://docs.aetherdb.cloud" class="eco-link">Explore AetherDB docs →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-box">
+      <h2>Ready to own your audience intelligence?</h2>
+      <p>Join the brands building sovereign advertising that respects privacy and performs better.</p>
+      <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+        <a href="https://www.akashalabs.cloud/contact" class="btn btn-primary btn-lg">Request Early Access</a>
+        <a href="https://www.akashalabs.cloud/aetherscale" class="btn btn-outline btn-lg">Read the Overview →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <a href="https://www.akashalabs.cloud" class="logo">
+        <div class="logo-icon"><div class="logo-star"></div></div>
+        <span class="logo-text">Aether<span>Scale</span></span>
+      </a>
+      <ul class="footer-links">
+        <li><a href="https://www.akashalabs.cloud/aetherscale">Overview</a></li>
+        <li><a href="https://www.akashalabs.cloud/ecosystem">Ecosystem</a></li>
+        <li><a href="https://www.akashalabs.cloud/pricing">Pricing</a></li>
+        <li><a href="https://www.akashalabs.cloud/contact">Contact</a></li>
+        <li><a href="https://www.akashalabs.cloud/privacy">Privacy</a></li>
+      </ul>
+      <span class="footer-copy">© 2026 Akasha Labs · AetherScale</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
